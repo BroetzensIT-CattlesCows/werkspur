@@ -40,6 +40,7 @@ Alles Weitere (Proxy, Update, Sicherung, Schnittstellen) steht im Paket-README u
 index.html            Seite (CSS eingebettet, Logo als Inline-SVG)
 fonts/                IBM Plex Sans 400/600, IBM Plex Mono 400 (WOFF2, OFL, siehe fonts/OFL.txt)
 bilder/               Bildschirmfotos aus der Testumgebung mit Demodaten (WebP, je 1440 und 720 px)
+filme/                Erklärfilme ohne Ton (MP4, 1920×1080) mit Vorschaubild (WebP), nur Demodaten
 favicon.svg, favicon-32.png, apple-touch-icon.png   aus dem Werkspur-Logo-Set
 .nojekyll             GitHub Pages liefert die Dateien unverändert aus, kein Jekyll
 ```
@@ -64,11 +65,17 @@ aus `manage.py demodaten_laden`, Playwright mit `locale de-DE`, `timezoneId Euro
 Nur feste Ausschnitte des Inhaltsbereichs, ohne Kopfzeile mit Kontonamen. Danach den Stack mit
 `docker compose -p werkspur-e2e down -v` entfernen.
 
+## Filme erneuern
+
+Drehbücher und Aufnahmetechnik liegen im Code-Repository (`docs/videos/`, `film/`). Nach einem neuen Dreh die MP4 nach
+`filme/` kopieren, das Vorschaubild aus Sekunde 3 neu ziehen und Länge und Größe unter dem Film in `index.html` anpassen.
+
 ## Lizenzen
 
-- Website (Texte, Bildschirmfotos, Seitencode) und Dokumentation in `docs/`: CC BY 4.0, siehe `LICENSE`.
+- Website (Texte, Bildschirmfotos, Filme, Seitencode) und Dokumentation in `docs/`: CC BY 4.0, siehe `LICENSE`.
 - Werkspur-Logo, Wortmarke und App-Icon (Inline-SVG in `index.html`, `favicon.svg`,
   `favicon-32.png`, `apple-touch-icon.png`): Marke von Broetzens IT, alle Rechte vorbehalten;
   siehe `TRADEMARKS.md` im Code-Repository von Werkspur.
+- Karten in den Filmen: basemap.de, © GeoBasis-DE / BKG (2026) CC BY 4.0.
 - Schriften: IBM Plex unter SIL Open Font License 1.1 (`fonts/OFL.txt`).
 - Betriebspaket (Release-Asset `werkspur.tar.gz`): EUPL-1.2, Lizenztext im Archiv (`LICENSE`).
